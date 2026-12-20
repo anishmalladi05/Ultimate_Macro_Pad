@@ -1,48 +1,74 @@
-# macropad_xiao
+# Ultimate Macro Pad
 
-4 x 1 Macro Pad with MX Red Cherry Switches. It will have a metal body. I made this project with QMK firmware and I made it because I frequently switch between my laptop and my laptop plugged into my monitor, where I use a separate keyboard without all of my Mac's shortcuts and stuff, so I wanted a separate, fully customizable solution. I have made it for CNC, but I would like to have a customizable color, and I have a 3D printer, so I think it would be better to 3D print the case for me.
+A 4-key macropad with MX Cherry Red switches, a 3D printed case and custom-colored keycaps, running QMK firmware on a Seeed Studio XIAO RP2040.
 
-* Keyboard Maintainer: [anishmalladi05](https://github.com/anishmalladi05)
-* Hardware Supported: SEEED STUDIO XIAO RP2040
-* Hardware Availability: In the BOM
+I switch between using my laptop on its own and plugged into a monitor with a separate keyboard, and that keyboard doesn't have my Mac shortcuts. I wanted a small, fully customizable pad that keeps them in one place. This was my first PCB, my first time soldering and my first time using QMK.
 
+The original design was for a CNC aluminum case, but I switched to a 3D printed case so I could choose the colors. I also designed in a rotary encoder, but I made a mistake on that part of the PCB, so I cut it off and updated the CAD and firmware to match.
 
+## Keymap
 
-## Bootloader
+| Key | Shortcut | Action |
+|-----|----------|--------|
+| 1 | Cmd + Space | Spotlight |
+| 2 | Cmd + S | Save |
+| 3 | Cmd + Shift + Z | Redo |
+| 4 | Cmd + Z | Undo |
 
-Enter the bootloader in 3 ways:
+The keymap is in `code/keymap.c`.
 
-* **Physical reset button**: Hold the B button, and while holding, double press the R button, and then release
-* **Keycode in layout**: Press the key mapped to `QK_BOOT` if it is available
+## Bill of Materials
 
-* Drag the UF2 file into the  microcontroller that you should see appear as a disk after bootloader mode
+| Item | Qty | Source | Price (USD) |
+|------|-----|--------|-------------|
+| Seeed Studio XIAO RP2040 | 1 | [Seeed Studio](https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html) | $3.99 |
+| Cherry MX Red switches | 4 | [Amazon](https://www.amazon.com/dp/B0FYRGWPGL) | $16.99 |
+| Custom PCB (Gerbers in `PCBFiles/Gerber.zip`), including shipping | 1 | [JLCPCB](https://jlcpcb.com) | $5.30 |
+| PLA filament for the case and keycaps | small amount | [Bambu Lab](https://us.store.bambulab.com/products/pla-matte) | ~$20 / spool |
+| Double-sided tape | 1 roll | [Amazon](https://www.amazon.com/dp/B0DS5G73XQ) | $10 |
+| **Total** | | | **~$56** |
 
-Picture of product (render):
-<br></br>
-<img width="772" height="609" alt="Screenshot 2026-07-21 at 10 35 07 AM" src="https://github.com/user-attachments/assets/d07890fd-b496-4d01-a7c0-d70b537a5a23" />
-<br></br>
-<img width="3024" height="4032" alt="IMG_3563" src="https://github.com/user-attachments/assets/30aaed41-3164-4102-a66c-09e4a1a2319f" />
+Tools used: Bambu Lab A1 mini ([link](https://bambulab.com/en-us/a1-mini)), a soldering iron, and sandpaper or a hobby knife for any parts that need trimming to fit. The BOM is also in [`4 x 1 Macro Pad.csv`](4%20x%201%20Macro%20Pad.csv).
 
+## Files
 
+- `cad/ULTIMATE_MACRO_PAD WHOLE STEP.step` - full assembly
+- `cad/ULTIMATE_MACRO_PAD.f3z` - Fusion 360 source
+- `cad/` - STEP and STL for the case top, bottom and keycaps, plus Bambu Studio projects (`Case.3mf`, `Keys.3mf`)
+- `PCBFiles/` - KiCad schematic, PCB and Gerbers
+- `code/` - QMK keyboard definition (`keyboard.json`, `config.h`, `rules.mk`, `keymap.c`)
+- `macropad_xiao_default.uf2` - compiled firmware
 
-Routing/Schematic:
-<br></br>
-<img width="616" height="336" alt="Screenshot 2026-07-21 at 10 33 14 AM" src="https://github.com/user-attachments/assets/ce8d45ee-6165-46de-839e-254e78513400" />
-<br></br>
-<img width="446" height="719" alt="Screenshot 2026-07-21 at 10 34 58 AM" src="https://github.com/user-attachments/assets/b8750e4e-224d-4a0d-9501-a9fc8f7eef2e" />
+The keycap design is also on MakerWorld: https://makerworld.com/en/models/3021238-keyboard-switch-keycap#profileId-3394397
 
+## Assembly
+
+1. Order the PCB by uploading `PCBFiles/Gerber.zip` to JLCPCB.
+2. Print the case and keycaps. I printed the top in yellow, the bottom in red, and alternated orange and white keycaps.
+3. Solder the four switches and the XIAO to the PCB.
+4. Secure the PCB in the bottom case with double-sided tape and fit the top over it.
+5. Press on the keycaps.
+
+## Flashing
+
+1. Enter the bootloader: hold the B (boot) button, double-press R (reset), then release. You can also press a key mapped to `QK_BOOT` if one is set.
+2. The XIAO shows up as a drive. Drag `macropad_xiao_default.uf2` onto it.
+
+To build the firmware yourself, copy the `code` folder into your QMK keyboards directory and run `qmk compile`.
+
+## Images
+
+<img width="3024" height="4032" alt="Ultimate Macro Pad" src="https://github.com/user-attachments/assets/30aaed41-3164-4102-a66c-09e4a1a2319f" />
+
+Render:
+
+<img width="772" height="609" alt="Render" src="https://github.com/user-attachments/assets/d07890fd-b496-4d01-a7c0-d70b537a5a23" />
+
+Schematic and routing:
+
+<img width="616" height="336" alt="Schematic" src="https://github.com/user-attachments/assets/ce8d45ee-6165-46de-839e-254e78513400" />
+<img width="446" height="719" alt="Routing" src="https://github.com/user-attachments/assets/b8750e4e-224d-4a0d-9501-a9fc8f7eef2e" />
 
 PCB:
-<br></br>
-<img width="480" height="425" alt="Screenshot 2026-07-21 at 10 34 54 AM" src="https://github.com/user-attachments/assets/641d990c-ca42-4bf4-85e4-e5d110c7464d" />
 
-
-BOM:
-<br></br>
-[BILLOFMATERIALS.md](https://github.com/user-attachments/files/28686605/BILLOFMATERIALS.md)
-|Name                    |Purpose                                                                                               |Quantity|Total Cost (USD)|Link                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |Distributor|
-|------------------------|------------------------------------------------------------------------------------------------------|--------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-|Custom Case             |to enclose everything. i will 3d print it so its self funded                                          |1       |84.00           |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |jlc3dp     |
-|Keycaps MX CHERRY RED   |to press but i already have so its self funded                                                        |1       |16.99           |https://www.amazon.com/CHERRY-Silent-Mechanical-Keyboard-Switches/dp/B0FYRGWPGL/ref=sr_1_1_sspa?crid=3AAJ39A48BTCW&dib=eyJ2IjoiMSJ9.mbh2OSxeFi0woU93IJYiWmx03TEHm99NT3zGwuDFDPWqpv6hAgW_8k_iUDWw0WcF2UvreiSerO1g8RbLMeJcHXA6wk8tORoGxKZStaSciLYi_6vmhSC3EUIKwVJ6PsDj1f4V6l3VgVRZyx_b-pUDZa2ZsE7nn23oiAIltiP9jZpQZBK3ah4fohQVN1yzxRXI2R6w9JG8jb2PCvQkuIb2PclF8o44CmqGdqymRSTACks.tqz6PL-ZdX6D4iQJLL3MC5XEHX8ga8Y06im_WF97PV8&dib_tag=se&keywords=mx%2Bcherry%2Bred&qid=1778516185&sprefix=mx%2Bcherry%2Br%2Caps%2C213&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1                                                                                                                                                                                                      |amazon     |
-|PCB                     |To connect everything. 3.30 dollar shipping to my address with Global Standard Direct Line (Cheapest))|1       |5.30            |https://cart.jlcpcb.com/shopcart/cart                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |JLCPCB     |
-|Seeed Studio XIAO RP2040|Microcontroller to talk to computer                                                                   |1       |3.99            |https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |seeedstudio|
+<img width="480" height="425" alt="PCB" src="https://github.com/user-attachments/assets/641d990c-ca42-4bf4-85e4-e5d110c7464d" />
